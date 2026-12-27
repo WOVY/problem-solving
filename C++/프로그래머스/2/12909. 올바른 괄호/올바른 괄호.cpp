@@ -1,31 +1,26 @@
-#include <string>
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 
 using namespace std;
 
 bool solution(string s)
 {
-    vector <char> list;
-    list.push_back(s[0]);
-    list.push_back(s[1]);
+    stack<char> st;
     
-    for (int i = 2; i < s.length(); i++) {
-        if (list[list.size() - 1] == ')'&& list[list.size() - 2] == '(') {
-            list.pop_back();
-            list.pop_back();
+    for (char c: s) {
+        st.push(c);
+        if (st.top() == ')') {
+            st.pop();
+            if (!st.empty() && st.top() != '(')
+                return false;
+            else if (!st.empty())
+                st.pop();
+            else if (st.empty())
+                return false;
         }
-        
-        list.push_back(s[i]);
     }
-    
-    if (list[list.size() - 1] == ')'&& list[list.size() - 2] == '(') {
-            list.pop_back();
-            list.pop_back();
-    }
-    
-    if (list.empty())
+
+    if (st.empty())
         return true;
-    else
+    else 
         return false;
 }
