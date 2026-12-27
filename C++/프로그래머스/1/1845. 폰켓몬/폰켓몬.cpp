@@ -11,9 +11,5 @@ int solution(vector<int> nums)
         s.insert(num);
     }
     
-    if (nums.size() / 2 < s.size())
-        return nums.size() / 2;
-    else
-        return s.size();
-    
+    return min(nums.size() / 2, s.size());
 }
