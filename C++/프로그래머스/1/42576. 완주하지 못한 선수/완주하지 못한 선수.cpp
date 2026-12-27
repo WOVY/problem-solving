@@ -5,6 +5,7 @@
 using namespace std;
 
 string solution(vector<string> participant, vector<string> completion) {
+    
     unordered_map<string, int> m;
     
     for (string name: participant) {
@@ -16,7 +17,8 @@ string solution(vector<string> participant, vector<string> completion) {
     }
     
     for (string name: participant) {
-        if (m[name] > 0)
+        if (m[name] > 0) {
             return name;
+        }
     }
 }
