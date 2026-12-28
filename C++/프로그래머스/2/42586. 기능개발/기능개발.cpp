@@ -1,35 +1,30 @@
-#include <string>
-#include <vector>
-#include <iostream>
+#include <bits/stdc++.h>
 
 using namespace std;
 
 vector<int> solution(vector<int> progresses, vector<int> speeds) {
     vector<int> answer;
-    
-    vector<int> deploy;
+    vector<int> tmp;
     
     for (int i = 0; i < progresses.size(); i++) {
-        int day = ((100 - progresses[i]) + speeds[i] - 1) / speeds[i];
-        deploy.push_back(day);
+        int r = 100 - progresses[i];
+        if (r % speeds[i] == 0) {
+            tmp.push_back(r / speeds[i]);
+        }
+        else {
+            tmp.push_back(r / speeds[i] + 1);
+        }
     }
     
-    int size = deploy.size();
-    int max = deploy[0];
-    int cnt = 1;
-    
-    for (int i = 1; i < size; i++) {        
-        if (max < deploy[i]) {
-            answer.push_back(cnt);
-            cnt = 1;
-            max = deploy[i];
-
+    int max = 0;
+    answer.push_back(1);
+    for (int i = 1; i < tmp.size(); i++) {
+        if (tmp[i] > tmp[max]) {
+            max = i;
+            answer.push_back(1);
         }
-        else if (max >= deploy[i]) {
-            cnt++;
-        }
-        if (i == size - 1) {
-            answer.push_back(cnt);
+        else {
+            answer.back()++;
         }
     }
     
